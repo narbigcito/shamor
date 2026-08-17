@@ -520,9 +520,10 @@ function Servicios() {
       icon:'💆',
       title:'Masajes Terapéuticos',
       quien:'Oralia',
-      short:'Sueco, descontracturante, linfático, deportivo y bucal',
-      desc:'Diferentes técnicas de masaje adaptadas a tus necesidades: sueco para relajación, descontracturante para tensiones musculares, linfático para drenaje, deportivo para atletas, y masaje bucal para problemas de mandíbula y estética facial.',
-      beneficios:['Alivia tensiones musculares','Mejora circulación y drenaje','Reduce estrés y contracturas']
+      destacado:'Masaje bucal',
+      short:'Masaje bucal para mandíbula y estética facial, además de sueco, descontracturante, linfático y deportivo',
+      desc:'Masaje bucal para aliviar tensión de mandíbula (bruxismo, ATM) y mejorar la estética facial, junto con otras técnicas adaptadas a tus necesidades: sueco para relajación, descontracturante para tensiones musculares, linfático para drenaje y deportivo para atletas.',
+      beneficios:['Alivia tensión de mandíbula y bruxismo','Mejora la estética facial','Alivia tensiones musculares y mejora circulación']
     },
     {
       id:6,
@@ -601,7 +602,14 @@ function Servicios() {
                 </div>
                 <div style={{flex:1}}>
                   <h3 style={{fontFamily:"'Playfair Display', serif",fontSize:'1.08rem',fontWeight:700,color:'#1B3070',marginBottom:3}}>{s.title}</h3>
-                  <p style={{fontSize:'0.73rem',fontWeight:700,color:'#E5427D',textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:6}}>{s.quien}</p>
+                  <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:6}}>
+                    <p style={{fontSize:'0.73rem',fontWeight:700,color:'#E5427D',textTransform:'uppercase',letterSpacing:'0.06em',margin:0}}>{s.quien}</p>
+                    {s.destacado && (
+                      <span style={{fontSize:'0.68rem',fontWeight:700,color:'white',background:'#E5427D',padding:'2px 8px',borderRadius:10,letterSpacing:'0.02em'}}>
+                        ✨ {s.destacado}
+                      </span>
+                    )}
+                  </div>
                   <p style={{fontSize:'0.85rem',color:'#5a6e9e',lineHeight:1.5}}>{s.short}</p>
                 </div>
                 <div style={{
