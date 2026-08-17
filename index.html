@@ -105,6 +105,20 @@
   .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink); margin-bottom: 12px; }
   .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 24px; }
   .nosotras-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; text-align: left; }
+
+  /* Filas de perfil con foto grande */
+  .persona-row {
+    display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: center;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 28px; padding: 28px; text-align: left;
+  }
+  .persona-row.alt { grid-template-columns: 1fr 320px; }
+  .persona-row.alt .persona-foto { order: 2; }
+  .persona-foto {
+    width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
+    background: rgba(229,66,125,0.15); box-shadow: 0 12px 36px rgba(0,0,0,0.28);
+  }
+  .persona-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .persona-card {
     background: rgba(255,255,255,0.07); border-radius: 24px; padding: 36px;
     border: 1px solid rgba(255,255,255,0.1);
@@ -256,6 +270,9 @@
     .nav-links { display: none; }
     .nosotras-cards { grid-template-columns: 1fr; }
     .valores-grid { grid-template-columns: 1fr; }
+    .persona-row, .persona-row.alt { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+    .persona-row.alt .persona-foto { order: 0; }
+    .persona-foto { max-width: 320px; margin: 0 auto; }
     .hero-title { font-size: 2.6rem; }
     .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
     .hero-visual-card { height: auto; min-height: 320px; }
@@ -405,44 +422,40 @@ function Nosotras() {
           Sheccid y Oralia fundaron Shamor con la convicción de que sanar es un proceso profundamente humano. Cada sesión es una conversación con tu cuerpo.
         </p>
         
-        <div className="nosotras-cards" style={{display:'grid',gap:24,marginTop:52}}>
+        <div style={{display:'grid',gap:28,marginTop:52}}>
           {[
             {
               name:'Sheccid',
               role:'Co-fundadora · Acupunturista · Psicóloga · Sexóloga',
               bio:'Se toma el tiempo que cada persona necesita. Su enfoque es escuchar profundamente antes de tratar. Licenciada en Psicología y Sexología, especialista en acupuntura y masaje tailandés.',
               tags:['Acupuntura','Psicología','Sexología','Masaje Tailandés'],
-              emoji:'🌺'
+              emoji:'🌺',
+              photo:'assets/sheccid.jpg'
             },
             {
               name:'Oralia',
               role:'Co-fundadora · Lic. Acupuntura humana rehabilitatoria',
               bio:'Licenciada en Acupuntura Humana Rehabilitatoria. Especialista en terapias integrales que trabajan desde el cuerpo para llegar a la raíz de lo que duele — física y emocionalmente. Ofrece acupuntura, masajes terapéuticos (sueco, descontracturante, linfático, deportivo y bucal), constelaciones familiares, sonoterapia, terapia cuántica, biomagnetismo y rehabilitación física.',
               tags:['Acupuntura','Masajes','Constelaciones','Biomagnetismo','Rehabilitación'],
-              emoji:'✨'
+              emoji:'✨',
+              photo:'assets/oralia.jpg'
             }
-          ].map(p => (
-            <div key={p.name} style={{
-              background:'rgba(255,255,255,0.07)',borderRadius:24,padding:'36px',
-              border:'1px solid rgba(255,255,255,0.1)',
-              transition:'transform 0.2s'
-            }}
-            onMouseEnter={e=>e.currentTarget.style.transform='translateY(-4px)'}
-            onMouseLeave={e=>e.currentTarget.style.transform='translateY(0)'}>
-              <div style={{display:'flex',alignItems:'center',gap:16,marginBottom:20}}>
-                <div style={{width:64,height:64,borderRadius:'50%',background:'rgba(229,66,125,0.2)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.8rem'}}>
-                  {p.emoji}
-                </div>
-                <div>
-                  <h3 style={{fontFamily:"'Playfair Display', serif",fontSize:'1.5rem',fontWeight:700}}>{p.name}</h3>
-                  <p style={{fontSize:'0.75rem',color:'#ffb3d0',fontWeight:700,letterSpacing:'0.06em',textTransform:'uppercase',marginTop:2}}>{p.role}</p>
-                </div>
+          ].map((p, i) => (
+            <div key={p.name} className={'persona-row' + (i % 2 ? ' alt' : '')}>
+              <div className="persona-foto">
+                {p.photo
+                  ? <img src={p.photo} alt={`Retrato de ${p.name}`} loading="lazy"/>
+                  : <div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'3.5rem'}}>{p.emoji}</div>}
               </div>
-              <p style={{fontSize:'0.93rem',lineHeight:1.7,opacity:0.82}}>{p.bio}</p>
-              <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:18}}>
-                {p.tags.map(t=>(
-                  <span key={t} style={{background:'rgba(229,66,125,0.2)',color:'#ffb3d0',borderRadius:'50px',padding:'4px 12px',fontSize:'0.78rem',fontWeight:600}}>{t}</span>
-                ))}
+              <div>
+                <h3 style={{fontFamily:"'Playfair Display', serif",fontSize:'2rem',fontWeight:700,marginBottom:6}}>{p.name}</h3>
+                <p style={{fontSize:'0.78rem',color:'#ffb3d0',fontWeight:700,letterSpacing:'0.06em',textTransform:'uppercase',marginBottom:18}}>{p.role}</p>
+                <p style={{fontSize:'0.96rem',lineHeight:1.75,opacity:0.85}}>{p.bio}</p>
+                <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:20}}>
+                  {p.tags.map(t=>(
+                    <span key={t} style={{background:'rgba(229,66,125,0.2)',color:'#ffb3d0',borderRadius:'50px',padding:'5px 14px',fontSize:'0.78rem',fontWeight:600}}>{t}</span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
